@@ -211,6 +211,11 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 58431836}
   m_CullTransparentMesh: 1
+--- !u!1 &83504337 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1204133201493807922, guid: 44209977f93d7854bac517dff34087fc, type: 3}
+  m_PrefabInstance: {fileID: 571531508}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &107227359
 GameObject:
   m_ObjectHideFlags: 0
@@ -1100,6 +1105,22 @@ PrefabInstance:
     - target: {fileID: 1204133201242880331, guid: 44209977f93d7854bac517dff34087fc, type: 3}
       propertyPath: m_Enabled
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1204133201493807927, guid: 44209977f93d7854bac517dff34087fc, type: 3}
+      propertyPath: gun
+      value: 
+      objectReference: {fileID: 83504337}
+    - target: {fileID: 1204133201493807927, guid: 44209977f93d7854bac517dff34087fc, type: 3}
+      propertyPath: player
+      value: 
+      objectReference: {fileID: 83504337}
+    - target: {fileID: 1204133201493807927, guid: 44209977f93d7854bac517dff34087fc, type: 3}
+      propertyPath: shotgunBullets
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 1204133201493807927, guid: 44209977f93d7854bac517dff34087fc, type: 3}
+      propertyPath: shotgunFireRate
+      value: 200
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

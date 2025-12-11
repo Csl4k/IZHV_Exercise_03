@@ -27,7 +27,13 @@ public class Gun : MonoBehaviour
     /// </summary>
     [ Header("Gameplay") ]
     public float fireRate = 60.0f;
-    
+
+    /// <summary>
+    /// Fire rate in bullets per minute.
+    /// </summary>
+    [Header("Gameplay")]
+    public float shotgunFireRate = 20.0f;
+
     /// <summary>
     /// Can this gun fire?
     /// </summary>
@@ -140,6 +146,11 @@ public class Gun : MonoBehaviour
         {
             // Number of seconds we should wait between bullet spawns.
             var secondsPerBullet = 1.0f / (fireRate / 60.0f);
+            if (shotgun)
+            {
+                secondsPerBullet = 1.0f / (shotgunFireRate / 60.0f);
+            }
+
 
             while (mCoolDown <= 0.0f)
             { // Spawn corresponding number of bullets.
@@ -205,11 +216,50 @@ public class Gun : MonoBehaviour
          *  - Number / spread of shotgun bullets : shotgunBullets, shotgunSpread
          * Implement both single shot and shotgun (swap by pressing <SPACE> by default)
          */
-        
-        SpawnBullet(
-            gun.transform.position,
-            gun.transform.rotation
-        );
+        if (shotgun && shotgunBullets > 1)
+        {
+            var startAngle = -(shotgunSpread / 2);
+            if (shotgunBullets%2 == 0) // angle adjusted for bullet ammount divisible by 2 for better aiming
+            {
+                var step = shotgunSpread / (shotgunBullets + 1);
+                for(var i = 1; i <= shotgunBullets; i++)
+                {
+                    var currentAngle = startAngle + (step * i);
+
+                    Quaternion spreadRotation = Quaternion.AngleAxis(currentAngle, Vector3.forward);
+                    Quaternion bulletRotation = gun.transform.rotation * spreadRotation;
+
+                    SpawnBullet(
+                        gun.transform.position,
+                        bulletRotation
+                    );
+                }
+            }
+            else
+            {
+                var step = shotgunSpread / (shotgunBullets - 1);
+                for (var i = 0; i < shotgunBullets; i++)
+                {
+                    var currentAngle = startAngle + (step * i);
+
+                    Quaternion spreadRotation = Quaternion.AngleAxis(currentAngle, Vector3.forward);
+                    Quaternion bulletRotation = gun.transform.rotation * spreadRotation;
+
+                    SpawnBullet(
+                        gun.transform.position,
+                        bulletRotation
+                    );
+                }
+            }
+
+        }
+        else{
+            SpawnBullet(
+                gun.transform.position,
+                gun.transform.rotation
+            );
+        }
+
     }
 
     /// <summary>
