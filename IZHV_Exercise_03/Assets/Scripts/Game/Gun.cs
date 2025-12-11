@@ -12,6 +12,11 @@ using UnityEngine;
 public class Gun : MonoBehaviour
 {
     /// <summary>
+    /// Prefab used for the gun object.
+    /// </summary>
+    public GameObject gun;
+
+    /// <summary>
     /// Prefab used for the bullets.
     /// </summary>
     [ Header("Global") ]
@@ -202,8 +207,8 @@ public class Gun : MonoBehaviour
          */
         
         SpawnBullet(
-            new Vector3{ x = 0.0f, y = 0.0f, z = 0.0f }, 
-            Quaternion.Euler(0.0f, 0.0f, 0.0f)
+            gun.transform.position,
+            gun.transform.rotation
         );
     }
 
