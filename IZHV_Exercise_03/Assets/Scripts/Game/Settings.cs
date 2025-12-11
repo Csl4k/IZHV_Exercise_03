@@ -108,7 +108,7 @@ public class Settings : MonoBehaviour
     /// </summary>
     public static Settings Instance
     { get { return sInstance; } }
-    
+
     /*
      * Task #3: Implement the local multiplayer
      * Useful functions and variables:
@@ -122,7 +122,19 @@ public class Settings : MonoBehaviour
      *   can call through to the AddPlayer and RemovePlayer respectively.
      *   Do not forget to set the Joining Behavior and the Player Prefab!
      */
-    
+    /*
+    public void OnPlayerJoined(PlayerInput playerInput)
+    {
+        AddPlayer(playerInput.gameObject);
+        Debug.Log("Player joined via Unity Event!");
+    }
+
+    public void OnPlayerLeft(PlayerInput playerInput)
+    {
+        RemovePlayer(playerInput.gameObject);
+        Debug.Log("Player left via Unity Event!");
+    }*/
+
     /// <summary>
     /// Called when the script instance is first loaded.
     /// </summary>

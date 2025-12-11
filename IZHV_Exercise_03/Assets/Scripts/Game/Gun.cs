@@ -12,11 +12,6 @@ using UnityEngine;
 public class Gun : MonoBehaviour
 {
     /// <summary>
-    /// Prefab used for the gun object.
-    /// </summary>
-    public GameObject gun;
-
-    /// <summary>
     /// Prefab used for the bullets.
     /// </summary>
     [ Header("Global") ]
@@ -227,10 +222,10 @@ public class Gun : MonoBehaviour
                     var currentAngle = startAngle + (step * i);
 
                     Quaternion spreadRotation = Quaternion.AngleAxis(currentAngle, Vector3.forward);
-                    Quaternion bulletRotation = gun.transform.rotation * spreadRotation;
+                    Quaternion bulletRotation = transform.rotation * spreadRotation;
 
                     SpawnBullet(
-                        gun.transform.position,
+                        transform.position,
                         bulletRotation
                     );
                 }
@@ -243,10 +238,10 @@ public class Gun : MonoBehaviour
                     var currentAngle = startAngle + (step * i);
 
                     Quaternion spreadRotation = Quaternion.AngleAxis(currentAngle, Vector3.forward);
-                    Quaternion bulletRotation = gun.transform.rotation * spreadRotation;
+                    Quaternion bulletRotation = transform.rotation * spreadRotation;
 
                     SpawnBullet(
-                        gun.transform.position,
+                        transform.position,
                         bulletRotation
                     );
                 }
@@ -255,8 +250,8 @@ public class Gun : MonoBehaviour
         }
         else{
             SpawnBullet(
-                gun.transform.position,
-                gun.transform.rotation
+                transform.position,
+                transform.rotation
             );
         }
 
