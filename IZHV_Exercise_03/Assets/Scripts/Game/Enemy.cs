@@ -74,6 +74,21 @@ public class Enemy : MonoBehaviour
          *    Use mRigidBody.MovePosition to move the enemy
          * Implement a simple AI, which will head towards the closest player and follow them.
          */
+
+        GameObject nearestPlayer = GameManager.Instance.NearestPlayer(transform.position);
+        if(nearestPlayer == null)
+        {
+            return;
+        }
+
+        Vector3 direction = nearestPlayer.transform.position - transform.position;
+        Quaternion lookRot = Quaternion.LookRotation(direction, Vector3.forward);
+        mRigidBody.MoveRotation(lookRot);
+
+        Vector3 newPosition = transform.position + (direction.normalized * speed * Time.fixedDeltaTime);
+
+        mRigidBody.MovePosition(newPosition);
+
     }
 
     /// <summary>
