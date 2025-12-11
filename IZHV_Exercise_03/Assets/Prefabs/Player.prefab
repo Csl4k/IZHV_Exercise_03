@@ -678,10 +678,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b84eddc69d76dd5439980a8ed0f1d75a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  gun: {fileID: 0}
   bulletPrefab: {fileID: 6032116204643448769, guid: a43ff2c0f8532e743b9beed8f362d257, type: 3}
   fireRate: 600
-  shotgunFireRate: 60
+  shotgunFireRate: 200
   fireEnabled: 1
   shotgun: 0
   shotgunBullets: 6

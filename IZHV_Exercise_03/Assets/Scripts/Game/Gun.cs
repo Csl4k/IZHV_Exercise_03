@@ -21,13 +21,13 @@ public class Gun : MonoBehaviour
     /// Fire rate in bullets per minute.
     /// </summary>
     [ Header("Gameplay") ]
-    public float fireRate = 60.0f;
+    public float fireRate = 600.0f;
 
     /// <summary>
     /// Fire rate in bullets per minute.
     /// </summary>
     [Header("Gameplay")]
-    public float shotgunFireRate = 20.0f;
+    public float shotgunFireRate = 200.0f;
 
     /// <summary>
     /// Can this gun fire?
